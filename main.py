@@ -5,6 +5,8 @@ AI 프롬프트를 카테고리별로 정리하고 검색·즐겨찾기로 관�
 """
 
 import sys
+import json
+import os
 
 # Windows 콘솔(cp949)에서도 한글/이모지 출력이 깨지거나 오류나지 않도록 UTF-8로 설정
 try:
@@ -92,6 +94,9 @@ def show_menu():
     print("8. 프롬프트 수정")
     print("9. 프롬프트 삭제")
     print("10. 조회수 TOP 목록")
+    print("11. JSON 파일로 저장")
+    print("12. JSON에서 불러오기")
+    print("13. 카테고리별 Markdown 내보내기")
     print("0. 종료")
 
 
@@ -286,6 +291,55 @@ def show_top_views(prompts):
         print(f"{i}. [{p['category']}] {p['title']} (조회수 {p['views']})")
 
 
+# 보너스: 영속화(JSON) 및 내보내기(Markdown)
+DATA_FILE = "prompts.json"
+
+
+def save_to_json(prompts):
+    """현재 프롬프트 전체를 JSON 파일로 저장한다. (보너스)"""
+    print("\n=== JSON 파일로 저장 ===")
+    with open(DATA_FILE, "w", encoding="utf-8") as f:
+        json.dump(prompts, f, ensure_ascii=False, indent=2)
+    print(f"'{DATA_FILE}'에 {len(prompts)}개를 저장했습니다.")
+
+
+def load_from_json(prompts):
+    """JSON 파일에서 프롬프트를 불러와 현재 목록을 대체한다. (보너스)"""
+    print("\n=== JSON에서 불러오기 ===")
+    if not os.path.exists(DATA_FILE):
+        print(f"'{DATA_FILE}' 파일이 없습니다. 먼저 저장해주세요.")
+        return
+    with open(DATA_FILE, "r", encoding="utf-8") as f:
+        loaded = json.load(f)
+    for p in loaded:
+        p.setdefault("views", 0)  # 예전 저장본 호환
+    prompts.clear()
+    prompts.extend(loaded)
+    print(f"'{DATA_FILE}'에서 {len(prompts)}개를 불러왔습니다.")
+
+
+def export_markdown(prompts):
+    """전체 프롬프트를 카테고리별 Markdown 파일로 내보낸다. (보너스)"""
+    print("\n=== 카테고리별 Markdown 내보내기 ===")
+    if not prompts:
+        print("내보낼 프롬프트가 없습니다.")
+        return
+    os.makedirs("export", exist_ok=True)
+    path = os.path.join("export", "prompts.md")
+    used_cats = CATEGORIES + [c for c in {p["category"] for p in prompts} if c not in CATEGORIES]
+    with open(path, "w", encoding="utf-8") as f:
+        f.write("# 나만의 프롬프트 모음\n\n")
+        for cat in used_cats:
+            items = [p for p in prompts if p["category"] == cat]
+            if not items:
+                continue
+            f.write(f"## {cat}\n\n")
+            for p in items:
+                star = " ⭐" if p["favorite"] else ""
+                f.write(f"### {p['title']}{star}\n\n{p['content']}\n\n")
+    print(f"'{path}'로 내보냈습니다.")
+
+
 def main():
     """프로그램 진입점. 메뉴를 반복 출력하고 사용자의 선택을 처리한다."""
     # DEFAULT_PROMPTS를 복사해 작업용 리스트로 사용한다. (프로그램 실행 중에만 유지)
@@ -316,6 +370,12 @@ def main():
             delete_prompt(prompts)
         elif choice == "10":
             show_top_views(prompts)
+        elif choice == "11":
+            save_to_json(prompts)
+        elif choice == "12":
+            load_from_json(prompts)
+        elif choice == "13":
+            export_markdown(prompts)
         else:
             print("※ 올바른 번호를 입력해주세요.")
 
