@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# 편집기 / IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# 런타임 생성 데이터 (보너스: JSON 저장 / Markdown 내보내기)
+prompts.json
+export/
