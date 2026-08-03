@@ -162,7 +162,23 @@ def show_by_category(prompts):
 
 
 def search_prompt(prompts):
-    print("(준비 중)")
+    """키워드로 제목 또는 내용에 포함된 프롬프트를 검색한다."""
+    print("\n=== 프롬프트 검색 ===")
+    keyword = input("검색어: ").strip()
+    if not keyword:
+        print("※ 검색어를 입력해주세요.")
+        return
+    key = keyword.lower()
+    matched = [p for p in prompts
+               if key in p["title"].lower() or key in p["content"].lower()]
+    print("\n검색 결과:")
+    if not matched:
+        print(f"'{keyword}'에 대한 검색 결과가 없습니다.")
+        return
+    for i, p in enumerate(matched, 1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star}")
+    print(f"\n{len(matched)}개의 프롬프트를 찾았습니다.")
 
 
 def show_detail(prompts):
