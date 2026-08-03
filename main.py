@@ -68,3 +68,77 @@ DEFAULT_PROMPTS = [
         "views": 0,
     },
 ]
+
+
+def show_menu():
+    """메인 메뉴를 출력한다."""
+    print("\n=== 나만의 프롬프트 관리 ===")
+    print("1. 프롬프트 추가")
+    print("2. 프롬프트 목록")
+    print("3. 카테고리별 조회")
+    print("4. 프롬프트 검색")
+    print("5. 프롬프트 상세 보기")
+    print("6. 즐겨찾기 관리")
+    print("7. 즐겨찾기 목록")
+    print("0. 종료")
+
+
+# 아래 기능들은 이후 커밋에서 순차적으로 구현한다. (지금은 자리표시자)
+def add_prompt(prompts):
+    print("(준비 중)")
+
+
+def show_list(prompts):
+    print("(준비 중)")
+
+
+def show_by_category(prompts):
+    print("(준비 중)")
+
+
+def search_prompt(prompts):
+    print("(준비 중)")
+
+
+def show_detail(prompts):
+    print("(준비 중)")
+
+
+def manage_favorite(prompts):
+    print("(준비 중)")
+
+
+def show_favorites(prompts):
+    print("(준비 중)")
+
+
+def main():
+    """프로그램 진입점. 메뉴를 반복 출력하고 사용자의 선택을 처리한다."""
+    # DEFAULT_PROMPTS를 복사해 작업용 리스트로 사용한다. (프로그램 실행 중에만 유지)
+    prompts = [dict(p) for p in DEFAULT_PROMPTS]
+    while True:
+        show_menu()
+        choice = input("선택: ").strip()
+        if choice == "0":
+            print("프로그램을 종료합니다. 안녕히 가세요!")
+            break
+        elif choice == "1":
+            add_prompt(prompts)
+        elif choice == "2":
+            show_list(prompts)
+        elif choice == "3":
+            show_by_category(prompts)
+        elif choice == "4":
+            search_prompt(prompts)
+        elif choice == "5":
+            show_detail(prompts)
+        elif choice == "6":
+            manage_favorite(prompts)
+        elif choice == "7":
+            show_favorites(prompts)
+        else:
+            print("⚠️  올바른 번호를 입력해주세요.")
+
+
+if __name__ == "__main__":
+    main()
