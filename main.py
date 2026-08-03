@@ -88,6 +88,10 @@ def show_menu():
     print("5. 프롬프트 상세 보기")
     print("6. 즐겨찾기 관리")
     print("7. 즐겨찾기 목록")
+    print("--- 보너스 ---")
+    print("8. 프롬프트 수정")
+    print("9. 프롬프트 삭제")
+    print("10. 조회수 TOP 목록")
     print("0. 종료")
 
 
@@ -235,6 +239,53 @@ def show_favorites(prompts):
     print(f"\n총 {len(favorites)}개의 즐겨찾기")
 
 
+# ────────── 보너스 기능 ──────────
+def edit_prompt(prompts):
+    """번호를 입력해 프롬프트의 제목/내용을 수정한다. (보너스)"""
+    print("\n=== 프롬프트 수정 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    choice = input("수정할 번호 입력: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
+        print("※ 올바른 번호를 입력해주세요.")
+        return
+    p = prompts[int(choice) - 1]
+    print("(그대로 두려면 빈 값으로 Enter)")
+    new_title = input(f"새 제목 [{p['title']}]: ").strip()
+    new_content = input("새 내용: ").strip()
+    if new_title:
+        p["title"] = new_title
+    if new_content:
+        p["content"] = new_content
+    print("수정되었습니다.")
+
+
+def delete_prompt(prompts):
+    """번호를 입력해 프롬프트를 삭제한다. (보너스)"""
+    print("\n=== 프롬프트 삭제 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    choice = input("삭제할 번호 입력: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
+        print("※ 올바른 번호를 입력해주세요.")
+        return
+    removed = prompts.pop(int(choice) - 1)
+    print(f"'{removed['title']}' 프롬프트를 삭제했습니다.")
+
+
+def show_top_views(prompts):
+    """조회수 기준 상위 프롬프트를 출력한다. (보너스)"""
+    print("\n=== 조회수 TOP 목록 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    ranked = sorted(prompts, key=lambda p: p["views"], reverse=True)
+    for i, p in enumerate(ranked[:5], 1):
+        print(f"{i}. [{p['category']}] {p['title']} (조회수 {p['views']})")
+
+
 def main():
     """프로그램 진입점. 메뉴를 반복 출력하고 사용자의 선택을 처리한다."""
     # DEFAULT_PROMPTS를 복사해 작업용 리스트로 사용한다. (프로그램 실행 중에만 유지)
@@ -259,6 +310,12 @@ def main():
             manage_favorite(prompts)
         elif choice == "7":
             show_favorites(prompts)
+        elif choice == "8":
+            edit_prompt(prompts)
+        elif choice == "9":
+            delete_prompt(prompts)
+        elif choice == "10":
+            show_top_views(prompts)
         else:
             print("※ 올바른 번호를 입력해주세요.")
 
