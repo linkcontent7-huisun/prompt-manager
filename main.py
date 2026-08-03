@@ -92,8 +92,40 @@ def show_menu():
 
 
 # 아래 기능들은 이후 커밋에서 순차적으로 구현한다. (지금은 자리표시자)
+def input_nonempty(label):
+    """비어 있지 않은 값을 받을 때까지 반복 입력받는다."""
+    while True:
+        value = input(label).strip()
+        if value:
+            return value
+        print("※ 값을 입력해주세요.")
+
+
 def add_prompt(prompts):
-    print("(준비 중)")
+    """새 프롬프트를 등록한다. (제목/내용/카테고리 입력, 즐겨찾기 기본 False)"""
+    print("\n=== 프롬프트 추가 ===")
+    title = input_nonempty("제목: ")
+    content = input_nonempty("내용: ")
+
+    print("\n카테고리 선택:")
+    for i, cat in enumerate(CATEGORIES, 1):
+        print(f"{i}) {cat}")
+    choice = input("선택(번호 또는 직접 입력): ").strip()
+    if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+        category = CATEGORIES[int(choice) - 1]
+    elif choice:
+        category = choice  # 목록에 없으면 직접 입력한 값을 사용
+    else:
+        category = "기타"
+
+    prompts.append({
+        "title": title,
+        "content": content,
+        "category": category,
+        "favorite": False,
+        "views": 0,
+    })
+    print(f"\n'{title}' 프롬프트가 추가되었습니다!")
 
 
 def show_list(prompts):
