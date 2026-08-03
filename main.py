@@ -206,11 +206,33 @@ def show_detail(prompts):
 
 
 def manage_favorite(prompts):
-    print("(준비 중)")
+    """번호를 입력해 즐겨찾기를 추가/해제(토글)한다."""
+    print("\n=== 즐겨찾기 관리 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    choice = input("프롬프트 번호 입력: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
+        print("※ 올바른 번호를 입력해주세요.")
+        return
+    p = prompts[int(choice) - 1]
+    p["favorite"] = not p["favorite"]
+    if p["favorite"]:
+        print(f"'{p['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
+    else:
+        print(f"'{p['title']}' 프롬프트를 즐겨찾기에서 해제했습니다.")
 
 
 def show_favorites(prompts):
-    print("(준비 중)")
+    """즐겨찾기된 프롬프트만 모아서 출력한다."""
+    print("\n=== 즐겨찾기 목록 ===")
+    favorites = [p for p in prompts if p["favorite"]]
+    if not favorites:
+        print("즐겨찾기한 프롬프트가 없습니다.")
+        return
+    for i, p in enumerate(favorites, 1):
+        print(f"{i}. [{p['category']}] {p['title']} ⭐")
+    print(f"\n총 {len(favorites)}개의 즐겨찾기")
 
 
 def main():
