@@ -129,7 +129,15 @@ def add_prompt(prompts):
 
 
 def show_list(prompts):
-    print("(준비 중)")
+    """저장된 모든 프롬프트를 번호와 함께 출력한다. (제목/카테고리/즐겨찾기)"""
+    print("\n=== 프롬프트 목록 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    for i, p in enumerate(prompts, 1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. [{p['category']}] {p['title']}{star}")
+    print(f"\n총 {len(prompts)}개의 프롬프트")
 
 
 def show_by_category(prompts):
