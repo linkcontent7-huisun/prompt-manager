@@ -182,7 +182,27 @@ def search_prompt(prompts):
 
 
 def show_detail(prompts):
-    print("(준비 중)")
+    """번호를 입력하면 해당 프롬프트의 전체 내용을 출력한다. (조회수 1 증가)"""
+    print("\n=== 프롬프트 상세 보기 ===")
+    if not prompts:
+        print("등록된 프롬프트가 없습니다.")
+        return
+    choice = input("번호 입력: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
+        print("※ 올바른 번호를 입력해주세요.")
+        return
+    p = prompts[int(choice) - 1]
+    p["views"] += 1  # 보너스: 조회수 기록
+    line = "─" * 30
+    print(line)
+    print(f"제목: {p['title']}")
+    print(f"카테고리: {p['category']}")
+    print(f"즐겨찾기: {'⭐' if p['favorite'] else '해제됨'}")
+    print(f"조회수: {p['views']}")
+    print(line)
+    print("내용:")
+    print(p["content"])
+    print(line)
 
 
 def manage_favorite(prompts):
