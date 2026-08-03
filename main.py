@@ -141,7 +141,24 @@ def show_list(prompts):
 
 
 def show_by_category(prompts):
-    print("(준비 중)")
+    """카테고리를 선택하면 해당 카테고리의 프롬프트만 출력한다."""
+    print("\n=== 카테고리별 조회 ===")
+    for i, cat in enumerate(CATEGORIES, 1):
+        print(f"{i}) {cat}")
+    choice = input("선택: ").strip()
+    if not (choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES)):
+        print("※ 올바른 번호를 입력해주세요.")
+        return
+    category = CATEGORIES[int(choice) - 1]
+    matched = [p for p in prompts if p["category"] == category]
+    print(f"\n[{category}] 카테고리 프롬프트:")
+    if not matched:
+        print("해당 카테고리에 프롬프트가 없습니다.")
+        return
+    for i, p in enumerate(matched, 1):
+        star = " ⭐" if p["favorite"] else ""
+        print(f"{i}. {p['title']}{star}")
+    print(f"\n총 {len(matched)}개의 프롬프트")
 
 
 def search_prompt(prompts):
