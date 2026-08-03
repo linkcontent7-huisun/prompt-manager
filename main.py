@@ -4,6 +4,14 @@ AI 프롬프트를 카테고리별로 정리하고 검색·즐겨찾기로 관�
 필수 기능은 외부 라이브러리 없이 파이썬 기본 문법만 사용한다.
 """
 
+import sys
+
+# Windows 콘솔(cp949)에서도 한글/이모지 출력이 깨지거나 오류나지 않도록 UTF-8로 설정
+try:
+    sys.stdout.reconfigure(encoding="utf-8")
+except Exception:
+    pass
+
 # 프롬프트 카테고리 목록
 CATEGORIES = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화", "기타"]
 
@@ -137,7 +145,7 @@ def main():
         elif choice == "7":
             show_favorites(prompts)
         else:
-            print("⚠️  올바른 번호를 입력해주세요.")
+            print("※ 올바른 번호를 입력해주세요.")
 
 
 if __name__ == "__main__":
