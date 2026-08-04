@@ -124,6 +124,19 @@ def input_nonempty(label):
         print("※ 값을 입력해주세요.")
 
 
+def input_number(label, max_value):
+    """1 ~ max_value 범위의 번호를 입력받는다.
+
+    범위를 벗어나거나 숫자가 아니면 안내를 출력하고 None을 반환한다.
+    각 기능에 흩어져 있던 isdigit() + 범위 검사를 한곳으로 모은 헬퍼다.
+    """
+    choice = ask(label).strip()
+    if choice.isdigit() and 1 <= int(choice) <= max_value:
+        return int(choice)
+    print("※ 올바른 번호를 입력해주세요.")
+    return None
+
+
 def add_prompt(prompts):
     """새 프롬프트를 등록한다. (제목/내용/카테고리 입력, 즐겨찾기 기본 False)"""
     print("\n=== 프롬프트 추가 ===")
@@ -168,11 +181,10 @@ def show_by_category(prompts):
     print("\n=== 카테고리별 조회 ===")
     for i, cat in enumerate(CATEGORIES, 1):
         print(f"{i}) {cat}")
-    choice = ask("선택: ").strip()
-    if not (choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES)):
-        print("※ 올바른 번호를 입력해주세요.")
+    number = input_number("선택: ", len(CATEGORIES))
+    if number is None:
         return
-    category = CATEGORIES[int(choice) - 1]
+    category = CATEGORIES[number - 1]
     matched = [p for p in prompts if p["category"] == category]
     print(f"\n[{category}] 카테고리 프롬프트:")
     if not matched:
@@ -210,11 +222,10 @@ def show_detail(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = ask("번호 입력: ").strip()
-    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
-        print("※ 올바른 번호를 입력해주세요.")
+    number = input_number("번호 입력: ", len(prompts))
+    if number is None:
         return
-    p = prompts[int(choice) - 1]
+    p = prompts[number - 1]
     p["views"] += 1  # 보너스: 조회수 기록
     line = "─" * 30
     print(line)
@@ -234,11 +245,10 @@ def manage_favorite(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = ask("프롬프트 번호 입력: ").strip()
-    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
-        print("※ 올바른 번호를 입력해주세요.")
+    number = input_number("프롬프트 번호 입력: ", len(prompts))
+    if number is None:
         return
-    p = prompts[int(choice) - 1]
+    p = prompts[number - 1]
     p["favorite"] = not p["favorite"]
     if p["favorite"]:
         print(f"'{p['title']}' 프롬프트를 즐겨찾기에 추가했습니다!")
@@ -265,11 +275,10 @@ def edit_prompt(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = ask("수정할 번호 입력: ").strip()
-    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
-        print("※ 올바른 번호를 입력해주세요.")
+    number = input_number("수정할 번호 입력: ", len(prompts))
+    if number is None:
         return
-    p = prompts[int(choice) - 1]
+    p = prompts[number - 1]
     print("(그대로 두려면 빈 값으로 Enter)")
     new_title = ask(f"새 제목 [{p['title']}]: ").strip()
     new_content = ask("새 내용: ").strip()
@@ -286,11 +295,10 @@ def delete_prompt(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = ask("삭제할 번호 입력: ").strip()
-    if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
-        print("※ 올바른 번호를 입력해주세요.")
+    number = input_number("삭제할 번호 입력: ", len(prompts))
+    if number is None:
         return
-    removed = prompts.pop(int(choice) - 1)
+    removed = prompts.pop(number - 1)
     print(f"'{removed['title']}' 프롬프트를 삭제했습니다.")
 
 
