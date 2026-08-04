@@ -18,6 +18,15 @@ except Exception:
 # 프롬프트 카테고리 목록
 CATEGORIES = ["텍스트 생성", "이미지 생성", "영상 생성", "페르소나", "자동화", "기타"]
 
+# 목록에 없는 카테고리를 불러왔을 때 대신 넣을 값
+FALLBACK_CATEGORY = CATEGORIES[-1]  # "기타"
+
+# 파일 경로와 출력 개수 (한곳에 모아 두어 바꿀 때 여기만 고친다)
+DATA_FILE = "prompts.json"
+EXPORT_DIR = "export"
+EXPORT_FILE = "prompts.md"
+TOP_N = 5  # 조회수 TOP 목록에 보여줄 개수
+
 # 기본 프롬프트 (이전 미션에서 작성한 프롬프트 5개)
 # 각 프롬프트는 제목/내용/카테고리/즐겨찾기 여부/조회수를 딕셔너리로 저장한다.
 DEFAULT_PROMPTS = [
@@ -341,12 +350,34 @@ def show_top_views(prompts):
         print("등록된 프롬프트가 없습니다.")
         return
     ranked = sorted(prompts, key=lambda p: p["views"], reverse=True)
-    for i, p in enumerate(ranked[:5], 1):
+    for i, p in enumerate(ranked[:TOP_N], 1):
         print(f"{i}. [{p['category']}] {p['title']} (조회수 {p['views']})")
 
 
-# 보너스: 영속화(JSON) 및 내보내기(Markdown)
-DATA_FILE = "prompts.json"
+# ────────── 보너스: 영속화(JSON) 및 내보내기(Markdown) ──────────
+def normalize_loaded(item):
+    """불러온 항목 하나를 프로그램이 기대하는 형태로 맞춘다.
+
+    JSON 파일은 손으로 고칠 수 있어 필드가 빠지거나 타입이 다를 수 있다.
+    제목·내용이 없으면 프롬프트로 볼 수 없으므로 None을 돌려주고,
+    나머지 필드는 기본값으로 채워 이후 기능이 KeyError 없이 돌게 한다.
+    """
+    title = item.get("title")
+    content = item.get("content")
+    if not isinstance(title, str) or not title.strip():
+        return None
+    if not isinstance(content, str):
+        return None
+    category = item.get("category")
+    views = item.get("views")
+    return {
+        "title": title,
+        "content": content,
+        # 목록에 없는 카테고리는 카테고리별 조회에서 영영 안 잡히므로 '기타'로 옮긴다
+        "category": category if category in CATEGORIES else FALLBACK_CATEGORY,
+        "favorite": bool(item.get("favorite", False)),
+        "views": views if isinstance(views, int) and views >= 0 else 0,
+    }
 
 
 def save_to_json(prompts):
@@ -380,11 +411,33 @@ def load_from_json(prompts):
         print(f"※ '{DATA_FILE}'의 형식이 올바르지 않습니다. (프롬프트 목록이 아님)")
         print("  현재 프롬프트 목록을 그대로 유지합니다.")
         return
-    for p in loaded:
-        p.setdefault("views", 0)  # 예전 저장본 호환
+
+    # 항목마다 필수 필드를 채워 둔다. 이 단계를 거치지 않으면
+    # 필드가 빠진 항목이 그대로 들어가 목록 출력에서 KeyError가 난다.
+    cleaned = []
+    dropped = 0
+    fixed_category = 0
+    for item in loaded:
+        normalized = normalize_loaded(item)
+        if normalized is None:
+            dropped += 1
+            continue
+        if normalized["category"] != item.get("category"):
+            fixed_category += 1
+        cleaned.append(normalized)
+
+    if not cleaned:
+        print(f"※ '{DATA_FILE}'에서 쓸 수 있는 프롬프트를 찾지 못했습니다.")
+        print("  현재 프롬프트 목록을 그대로 유지합니다.")
+        return
+
     prompts.clear()
-    prompts.extend(loaded)
+    prompts.extend(cleaned)
     print(f"'{DATA_FILE}'에서 {len(prompts)}개를 불러왔습니다.")
+    if dropped:
+        print(f"  (제목·내용이 없는 항목 {dropped}개는 건너뛰었습니다)")
+    if fixed_category:
+        print(f"  (목록에 없는 카테고리 {fixed_category}개를 '{FALLBACK_CATEGORY}'로 옮겼습니다)")
 
 
 def export_markdown(prompts):
@@ -393,18 +446,14 @@ def export_markdown(prompts):
     if not prompts:
         print("내보낼 프롬프트가 없습니다.")
         return
-    path = os.path.join("export", "prompts.md")
-    # CATEGORIES 순서를 유지하되, 불러온 파일에 목록에 없는 카테고리가 섞여 있으면
-    # 등장 순서대로 뒤에 덧붙여 출력에서 빠지지 않게 한다.
-    used_cats = list(CATEGORIES)
-    for p in prompts:
-        if p["category"] not in used_cats:
-            used_cats.append(p["category"])
+    path = os.path.join(EXPORT_DIR, EXPORT_FILE)
+    # 카테고리는 추가(choose_category)와 불러오기(normalize_loaded) 양쪽에서
+    # CATEGORIES 안의 값으로 보장되므로, 이 목록만 돌면 빠지는 항목이 없다.
     try:
-        os.makedirs("export", exist_ok=True)
+        os.makedirs(EXPORT_DIR, exist_ok=True)
         with open(path, "w", encoding="utf-8") as f:
             f.write("# 나만의 프롬프트 모음\n\n")
-            for cat in used_cats:
+            for cat in CATEGORIES:
                 items = [p for p in prompts if p["category"] == cat]
                 if not items:
                     continue

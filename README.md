@@ -5,8 +5,6 @@ GenAI 미션을 수행하며 쌓인 프롬프트(텍스트·이미지·영상·�
 
 > 파이썬 기본 문법(변수·조건문·반복문·함수·리스트·딕셔너리)만으로 구현했으며, 필수 기능은 외부 라이브러리를 쓰지 않습니다.
 
-**GitHub 저장소**: https://github.com/linkcontent7-huisun/prompt-manager
-
 ### 제출 문서
 
 | 문서 | 내용 |
@@ -52,7 +50,7 @@ git config user.email   # linkcontent7@gmail.com
 git config init.defaultBranch   # main
 ```
 
-실제 실행 결과 캡처는 [`screenshots/`](screenshots/) 폴더를 참고하세요.
+실제 실행 결과 캡처는 [`docs/screenshots/`](docs/screenshots/) 폴더를 참고하세요.
 
 ---
 
@@ -197,6 +195,9 @@ prompts = [
 | 메모리에만 있던 프롬프트 | 교체 과정에서 **사라짐** |
 | 파일이 없음 | 안내만 출력하고 현재 목록 유지 |
 | 파일이 깨졌거나 형식이 다름 | 안내만 출력하고 **현재 목록 유지** (프로그램은 계속 실행) |
+| 항목에 제목·내용이 없음 | 그 항목만 **건너뛰고** 개수를 알림. 나머지는 정상 반영 |
+| 항목의 카테고리가 목록에 없음 | `기타`로 옮기고 개수를 알림 (그대로 두면 카테고리별 조회에서 영영 안 잡힘) |
+| 항목에 즐겨찾기·조회수가 없음 | 기본값(`False` / `0`)으로 채움 |
 
 **왜 병합이 아니라 교체인가**: 병합을 하려면 "같은 제목인데 내용이 다르면 어느 쪽을 남길지"를 매번 사용자에게 물어야 하고, 제목 중복을 허용하는 이 프로그램에서는 짝을 짓는 규칙 자체가 모호해집니다. `저장 → 불러오기`가 **파일 상태를 그대로 되살리는 단순하고 예측 가능한 동작**이 되도록 교체를 택했습니다.
 
@@ -214,6 +215,36 @@ prompts = [
 ---
 
 ## 코드 구조
+
+### 프로젝트 구조
+
+```
+prompt-manager/
+├── main.py                       프로그램 본체 (실행 진입점)
+├── README.md                     프로젝트 설명 문서
+├── .gitignore                    저장소에 올리지 않을 파일 목록
+└── docs/                         증빙 문서
+    ├── environment-setup.md      개발 환경·Git 명령어 사용 기록
+    ├── execution-log.md          프로그램 실행 결과 기록
+    └── screenshots/              보조 자료 (캡처 이미지)
+```
+
+실행 시 만들어지는 `prompts.json`과 `export/`는 `.gitignore`로 제외했습니다.
+**실행하면 다시 생기는 파일**이고 사람마다 내용이 달라, 저장소에 두면 충돌만 생기기 때문입니다.
+
+### 상수
+
+바꿀 일이 있는 값은 파일 맨 위 한곳에 모아 두었습니다.
+
+| 상수 | 값 | 역할 |
+|---|---|---|
+| `CATEGORIES` | 6개 목록 | 카테고리 정의. 여기만 고치면 추가·조회·내보내기에 모두 반영됩니다 |
+| `FALLBACK_CATEGORY` | `"기타"` | 목록에 없는 카테고리를 불러왔을 때 대신 넣을 값 |
+| `DATA_FILE` | `prompts.json` | JSON 저장/불러오기 파일명 |
+| `EXPORT_DIR` / `EXPORT_FILE` | `export` / `prompts.md` | Markdown 내보내기 경로 |
+| `TOP_N` | `5` | 조회수 TOP 목록에 보여줄 개수 |
+
+### 함수
 
 모든 기능을 하나의 함수에 몰아넣지 않고, **역할 단위로 함수를 분리**했습니다.
 
@@ -235,6 +266,7 @@ prompts = [
 | `edit_prompt(prompts)` | `prompts: list` | 없음 | **해당 항목의 필드 값 변경** |
 | `delete_prompt(prompts)` | `prompts: list` | 없음 | **해당 항목을 리스트에서 제거** |
 | `show_top_views(prompts)` | `prompts: list` | 없음 | 조회수 정렬 결과 출력 |
+| `normalize_loaded(item)` | `item: dict` (파일에서 읽은 항목) | `dict` 또는 `None` | 없음 (변환 전용) |
 | `save_to_json(prompts)` | `prompts: list` | 없음 | **`prompts.json` 파일 쓰기** |
 | `load_from_json(prompts)` | `prompts: list` | 없음 | **파일을 읽어 `prompts` 내용 교체** |
 | `export_markdown(prompts)` | `prompts: list` | 없음 | **`.md` 파일 쓰기** |
@@ -310,6 +342,10 @@ if key in p["title"].lower() or key in p["content"].lower():
 - 저장 파일명: `prompts.json` (UTF-8, `ensure_ascii=False`로 한글 그대로 저장)
 - `prompts.json`은 개인 데이터이므로 `.gitignore`에 등록해 저장소에 올라가지 않습니다.
 - 파일이 없거나 형식이 깨진 경우 예외를 잡아 안내 메시지를 출력하고, 기존 메모리 데이터를 유지합니다.
+- **불러온 항목은 `normalize_loaded()`로 한 번 걸러서** 넣습니다. JSON 파일은 손으로 고칠 수 있어
+  필드가 빠지거나 타입이 다를 수 있는데, 그대로 받으면 나중에 목록을 출력할 때 `KeyError`로 프로그램이
+  멈춥니다. **바깥에서 들어온 데이터는 들어오는 자리에서 한 번 정리하고**, 그 뒤 코드는 필드가
+  갖춰져 있다고 믿을 수 있게 했습니다.
 
 ---
 
@@ -396,7 +432,7 @@ git merge feature/prompt-list         # 병합
 
 ## 개발 환경 검증 기록
 
-과제 요구사항에 따라 아래 항목을 확인했습니다. 캡처는 [`screenshots/`](screenshots/) 폴더에 있습니다.
+과제 요구사항에 따라 아래 항목을 확인했습니다. 캡처는 [`docs/screenshots/`](docs/screenshots/) 폴더에 있습니다.
 
 | 확인 항목 | 명령어 | 결과 |
 |---|---|---|
