@@ -47,8 +47,8 @@ GenAI 미션을 수행하며 쌓인 프롬프트(텍스트·이미지·영상·�
 ```bash
 python -V          # Python 3.11.15
 git --version      # git version 2.55.0.windows.3
-git config user.name    # nohhuisun
-git config user.email   # nhuisun@gmail.com
+git config user.name    # linkcontent7-huisun
+git config user.email   # linkcontent7@gmail.com
 git config init.defaultBranch   # main
 ```
 
@@ -336,7 +336,7 @@ if key in p["title"].lower() or key in p["content"].lower():
 - ❌ 여러 기능을 한꺼번에 몰아서 커밋하지 않음
 - ❌ 실행되지 않는 중간 상태로 커밋하지 않음
 
-이 기준에 따라 총 **26개 이상의 커밋**을 남겼습니다. (요구 기준: 10개 이상)
+이 기준에 따라 총 **27개 이상의 커밋**을 남겼습니다. (요구 기준: 10개 이상)
 
 ### 브랜치 전략
 
@@ -359,34 +359,34 @@ git merge feature/prompt-list         # 병합
 ### 커밋 이력
 
 ```
-* 91d82a7 docs: 동명 항목·충돌 처리 규칙을 README에 명시
-* 8d40de5 feat: 제목이 중복되는 프롬프트 등록 시 확인 절차 추가
-* c031fe6 feat: 카테고리 선택을 목록 안으로 제한하고 수정 시에도 변경 가능하게 함
-* 2391906 refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화
-* 2774b08 fix: 파일 오류·입력 종료 시 프로그램이 비정상 종료되던 문제 해결
-* 2985f28 docs: README 상단의 중복 저장소 링크 제거
-* 5317a62 docs: 커밋 이력 및 커밋 개수를 최신 상태로 갱신
-* bb55283 docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
-* 5f5fd7e fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
-* d358a2e docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
-* ba4be2f chore: 개발환경·프로그램 실행·git log 그래프 스크린샷 추가
-* 73a28ef feat: 메뉴에 입력 가능한 번호 범위(0~13) 안내 추가
-* bdc086d docs: README 작성 (프로그램 설명·실행법·기능·카테고리·코드구조)
-* 3ba2605 feat: 보너스 - JSON 저장/불러오기 및 카테고리별 Markdown 내보내기
-* bfdd88f feat: 보너스 - 프롬프트 수정/삭제 및 조회수 TOP 목록
-* 708b093 feat: 즐겨찾기 추가/해제 및 즐겨찾기 목록 기능 구현
-* 7112f24 feat: 프롬프트 상세 보기 기능 구현 (+ 조회수 기록)
-* 212a2d3 feat: 프롬프트 검색 기능 구현
-* 24f328d feat: 카테고리별 조회 기능 구현
-*   a12e93a merge: feature/prompt-list (프롬프트 목록 기능) 병합
+* 26083c2 docs: 동명 항목·충돌 처리 규칙을 README에 명시
+* 6330def feat: 제목이 중복되는 프롬프트 등록 시 확인 절차 추가
+* 8a7995e feat: 카테고리 선택을 목록 안으로 제한하고 수정 시에도 변경 가능하게 함
+* f1f86c7 refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화
+* 3cfc770 fix: 파일 오류·입력 종료 시 프로그램이 비정상 종료되던 문제 해결
+* c92a5e0 docs: README 상단의 중복 저장소 링크 제거
+* ab0079d docs: 커밋 이력 및 커밋 개수를 최신 상태로 갱신
+* d89fa1f docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
+* dacdee2 fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
+* 36113af docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
+* ebb3a62 chore: 개발환경·프로그램 실행·git log 그래프 스크린샷 추가
+* 807b576 feat: 메뉴에 입력 가능한 번호 범위(0~13) 안내 추가
+* 285f6a8 docs: README 작성 (프로그램 설명·실행법·기능·카테고리·코드구조)
+* c775ee6 feat: 보너스 - JSON 저장/불러오기 및 카테고리별 Markdown 내보내기
+* aadb793 feat: 보너스 - 프롬프트 수정/삭제 및 조회수 TOP 목록
+* 9b4c7e0 feat: 즐겨찾기 추가/해제 및 즐겨찾기 목록 기능 구현
+* ccac402 feat: 프롬프트 상세 보기 기능 구현 (+ 조회수 기록)
+* 0b72b8b feat: 프롬프트 검색 기능 구현
+* ef79f31 feat: 카테고리별 조회 기능 구현
+*   5157be4 merge: feature/prompt-list (프롬프트 목록 기능) 병합
 |\
-| * 02f488b feat: 프롬프트 목록 조회 기능 구현
+| * 6e616d7 feat: 프롬프트 목록 조회 기능 구현
 |/
-* a23073d feat: 프롬프트 추가 기능 구현
-* bd2c258 fix: Windows 콘솔 UTF-8 출력 설정 (이모지 인코딩 오류 해결)
-* 1691126 feat: 메뉴 출력 및 메인 루프 구현
-* fbdf30e feat: 기본 프롬프트 데이터 및 카테고리 정의
-* 2546d75 chore: 프로젝트 초기 설정 (README, .gitignore)
+* 963aacd feat: 프롬프트 추가 기능 구현
+* 3c93421 fix: Windows 콘솔 UTF-8 출력 설정 (이모지 인코딩 오류 해결)
+* c01bc32 feat: 메뉴 출력 및 메인 루프 구현
+* c11725a feat: 기본 프롬프트 데이터 및 카테고리 정의
+* 6e277cf chore: 프로젝트 초기 설정 (README, .gitignore)
 ```
 
 > 위 목록은 이 문서를 작성한 시점의 스냅샷입니다. 이 커밋 자체와 이후 커밋은 포함되지 않으므로,
@@ -403,8 +403,8 @@ git merge feature/prompt-list         # 병합
 | Python 설치 | `python -V` | `Python 3.11.15` ✅ (3.10 이상) |
 | Python 실행 | `print("Hello")` | 정상 출력 ✅ |
 | Git 설치 | `git --version` | `git version 2.55.0.windows.3` ✅ |
-| Git 사용자 이름 | `git config user.name` | `nohhuisun` ✅ |
-| Git 사용자 이메일 | `git config user.email` | `nhuisun@gmail.com` ✅ |
+| Git 사용자 이름 | `git config user.name` | `linkcontent7-huisun` ✅ |
+| Git 사용자 이메일 | `git config user.email` | `linkcontent7@gmail.com` ✅ (저장소 소유 계정과 동일) |
 | 기본 브랜치 | `git config init.defaultBranch` | `main` ✅ |
 | 원격 저장소 연결 | `git remote -v` | `origin` 연결됨 ✅ |
 | 저장소 클론 테스트 | `git clone` | 공개 샘플 저장소 클론 및 로그 확인 ✅ |

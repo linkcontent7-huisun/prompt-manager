@@ -51,18 +51,22 @@ git version 2.55.0.windows.3
 
 ```console
 $ git config user.name
-nohhuisun
+linkcontent7-huisun
 
 $ git config user.email
-nhuisun@gmail.com
+linkcontent7@gmail.com
 ```
 
 설정에 사용한 명령어:
 
 ```bash
-git config --global user.name "nohhuisun"
-git config --global user.email "nhuisun@gmail.com"
+git config --global user.name "linkcontent7-huisun"
+git config --global user.email "linkcontent7@gmail.com"
 ```
+
+여기서 설정하는 이름·이메일은 **커밋에 기록되는 작성자 정보**입니다.
+GitHub은 이 이메일로 커밋을 계정에 연결하므로, **저장소를 소유한 계정에 등록된 이메일과 같아야**
+커밋이 내 계정 활동으로 집계됩니다.
 
 ### 2-3. 기본 브랜치 이름을 main으로 설정
 
@@ -212,7 +216,7 @@ $ git branch -a
 
 `feature/prompt-list` 브랜치도 원격에 올려 두어, GitHub 저장소의 브랜치 목록에서 직접 확인할 수 있습니다.
 
-병합 결과는 아래 `git log --graph` 출력의 `a12e93a merge:` 부분에서 갈라졌다 합쳐지는 모양으로 확인할 수 있습니다.
+병합 결과는 아래 `git log --graph` 출력의 `5157be4 merge:` 부분에서 갈라졌다 합쳐지는 모양으로 확인할 수 있습니다.
 
 ---
 
@@ -220,37 +224,37 @@ $ git branch -a
 
 ```console
 $ git log --oneline --graph
-* 91d82a7 docs: 동명 항목·충돌 처리 규칙을 README에 명시
-* 8d40de5 feat: 제목이 중복되는 프롬프트 등록 시 확인 절차 추가
-* c031fe6 feat: 카테고리 선택을 목록 안으로 제한하고 수정 시에도 변경 가능하게 함
-* 2391906 refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화
-* 2774b08 fix: 파일 오류·입력 종료 시 프로그램이 비정상 종료되던 문제 해결
-* 2985f28 docs: README 상단의 중복 저장소 링크 제거
-* 5317a62 docs: 커밋 이력 및 커밋 개수를 최신 상태로 갱신
-* bb55283 docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
-* 5f5fd7e fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
-* d358a2e docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
-* ba4be2f chore: 개발환경·프로그램 실행·git log 그래프 스크린샷 추가
-* 73a28ef feat: 메뉴에 입력 가능한 번호 범위(0~13) 안내 추가
-* bdc086d docs: README 작성 (프로그램 설명·실행법·기능·카테고리·코드구조)
-* 3ba2605 feat: 보너스 - JSON 저장/불러오기 및 카테고리별 Markdown 내보내기
-* bfdd88f feat: 보너스 - 프롬프트 수정/삭제 및 조회수 TOP 목록
-* 708b093 feat: 즐겨찾기 추가/해제 및 즐겨찾기 목록 기능 구현
-* 7112f24 feat: 프롬프트 상세 보기 기능 구현 (+ 조회수 기록)
-* 212a2d3 feat: 프롬프트 검색 기능 구현
-* 24f328d feat: 카테고리별 조회 기능 구현
-*   a12e93a merge: feature/prompt-list (프롬프트 목록 기능) 병합
+* 26083c2 docs: 동명 항목·충돌 처리 규칙을 README에 명시
+* 6330def feat: 제목이 중복되는 프롬프트 등록 시 확인 절차 추가
+* 8a7995e feat: 카테고리 선택을 목록 안으로 제한하고 수정 시에도 변경 가능하게 함
+* f1f86c7 refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화
+* 3cfc770 fix: 파일 오류·입력 종료 시 프로그램이 비정상 종료되던 문제 해결
+* c92a5e0 docs: README 상단의 중복 저장소 링크 제거
+* ab0079d docs: 커밋 이력 및 커밋 개수를 최신 상태로 갱신
+* d89fa1f docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
+* dacdee2 fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
+* 36113af docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
+* ebb3a62 chore: 개발환경·프로그램 실행·git log 그래프 스크린샷 추가
+* 807b576 feat: 메뉴에 입력 가능한 번호 범위(0~13) 안내 추가
+* 285f6a8 docs: README 작성 (프로그램 설명·실행법·기능·카테고리·코드구조)
+* c775ee6 feat: 보너스 - JSON 저장/불러오기 및 카테고리별 Markdown 내보내기
+* aadb793 feat: 보너스 - 프롬프트 수정/삭제 및 조회수 TOP 목록
+* 9b4c7e0 feat: 즐겨찾기 추가/해제 및 즐겨찾기 목록 기능 구현
+* ccac402 feat: 프롬프트 상세 보기 기능 구현 (+ 조회수 기록)
+* 0b72b8b feat: 프롬프트 검색 기능 구현
+* ef79f31 feat: 카테고리별 조회 기능 구현
+*   5157be4 merge: feature/prompt-list (프롬프트 목록 기능) 병합
 |\
-| * 02f488b feat: 프롬프트 목록 조회 기능 구현
+| * 6e616d7 feat: 프롬프트 목록 조회 기능 구현
 |/
-* a23073d feat: 프롬프트 추가 기능 구현
-* bd2c258 fix: Windows 콘솔 UTF-8 출력 설정 (이모지 인코딩 오류 해결)
-* 1691126 feat: 메뉴 출력 및 메인 루프 구현
-* fbdf30e feat: 기본 프롬프트 데이터 및 카테고리 정의
-* 2546d75 chore: 프로젝트 초기 설정 (README, .gitignore)
+* 963aacd feat: 프롬프트 추가 기능 구현
+* 3c93421 fix: Windows 콘솔 UTF-8 출력 설정 (이모지 인코딩 오류 해결)
+* c01bc32 feat: 메뉴 출력 및 메인 루프 구현
+* c11725a feat: 기본 프롬프트 데이터 및 카테고리 정의
+* 6e277cf chore: 프로젝트 초기 설정 (README, .gitignore)
 ```
 
-기능 단위로 나눈 커밋이 **26개 이상**(요구 기준 10개 이상)이며, `a12e93a`에서 브랜치 병합 이력을 확인할 수 있습니다.
+기능 단위로 나눈 커밋이 **27개 이상**(요구 기준 10개 이상)이며, `5157be4`에서 브랜치 병합 이력을 확인할 수 있습니다.
 `|\`로 갈라졌다가 `|/`로 다시 합쳐지는 모양이 `feature/prompt-list` 브랜치를 만들어 작업한 뒤 `main`으로 병합한 흔적입니다.
 (위 출력은 문서 작성 시점의 스냅샷이며, 최신 상태는 저장소에서 `git log --oneline --graph`로 확인할 수 있습니다.)
 
@@ -264,7 +268,7 @@ $ git log --oneline --graph
 |---|---|---|
 | `init` | 폴더를 Git 저장소로 만든다. `.git` 폴더가 생기며 이때부터 변경 이력을 추적한다 | 프로젝트 시작 시 1회 |
 | `add` | 변경한 파일을 커밋 대상(스테이징 영역)에 올린다. 어떤 변경을 이번 커밋에 포함할지 고르는 단계 | 매 커밋 전 |
-| `commit` | 스테이징된 변경을 하나의 버전으로 기록한다. 메시지로 변경 의도를 남긴다 | 기능 완성 시마다, 총 26회 이상 |
+| `commit` | 스테이징된 변경을 하나의 버전으로 기록한다. 메시지로 변경 의도를 남긴다 | 기능 완성 시마다, 총 27회 이상 |
 | `push` | 로컬 커밋을 GitHub 원격 저장소로 업로드한다 | 기능 병합 후 |
 | `pull` | 원격 저장소의 변경 사항을 로컬로 가져와 병합한다 | 작업 시작 전 동기화 |
 | `checkout` | 브랜치를 전환하거나(`-b`와 함께) 새로 만든다 | `feature/prompt-list` 작업 시 |
