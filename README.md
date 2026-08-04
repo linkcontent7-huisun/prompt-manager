@@ -7,6 +7,14 @@ GenAI 미션을 수행하며 쌓인 프롬프트(텍스트·이미지·영상·�
 
 **GitHub 저장소**: https://github.com/linkcontent7-huisun/prompt-manager
 
+### 제출 문서
+
+| 문서 | 내용 |
+|---|---|
+| [`docs/environment-setup.md`](docs/environment-setup.md) | 개발 환경 설정 및 Git 명령어 사용 증빙 (터미널 출력 전문) |
+| [`docs/execution-log.md`](docs/execution-log.md) | 프로그램 실행 결과 전체 기록 |
+| 이 문서 | 프로그램 설명·기능·데이터 구조·설계 근거·Git 규칙 |
+
 ---
 
 ## 목차
