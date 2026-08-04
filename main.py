@@ -137,22 +137,32 @@ def input_number(label, max_value):
     return None
 
 
+def choose_category(current=None):
+    """카테고리 목록을 출력하고 번호로 선택받는다.
+
+    CATEGORIES에 없는 값이 저장되지 않도록 올바른 번호가 나올 때까지 반복한다.
+    current를 주면 빈 값 입력 시 기존 카테고리를 그대로 유지한다. (수정 기능용)
+    """
+    print("\n카테고리 선택:")
+    for i, cat in enumerate(CATEGORIES, 1):
+        print(f"{i}) {cat}")
+    label = f"선택(번호, Enter 시 유지 [{current}]): " if current else "선택(번호): "
+    while True:
+        choice = ask(label).strip()
+        if not choice and current:
+            return current
+        if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
+            return CATEGORIES[int(choice) - 1]
+        print(f"※ 1 ~ {len(CATEGORIES)} 사이의 번호를 입력해주세요.")
+
+
 def add_prompt(prompts):
     """새 프롬프트를 등록한다. (제목/내용/카테고리 입력, 즐겨찾기 기본 False)"""
     print("\n=== 프롬프트 추가 ===")
     title = input_nonempty("제목: ")
     content = input_nonempty("내용: ")
 
-    print("\n카테고리 선택:")
-    for i, cat in enumerate(CATEGORIES, 1):
-        print(f"{i}) {cat}")
-    choice = ask("선택(번호 또는 직접 입력): ").strip()
-    if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
-        category = CATEGORIES[int(choice) - 1]
-    elif choice:
-        category = choice  # 목록에 없으면 직접 입력한 값을 사용
-    else:
-        category = "기타"
+    category = choose_category()
 
     prompts.append({
         "title": title,
@@ -270,7 +280,7 @@ def show_favorites(prompts):
 
 # ────────── 보너스 기능 ──────────
 def edit_prompt(prompts):
-    """번호를 입력해 프롬프트의 제목/내용을 수정한다. (보너스)"""
+    """번호를 입력해 프롬프트의 제목/내용/카테고리를 수정한다. (보너스)"""
     print("\n=== 프롬프트 수정 ===")
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
@@ -286,6 +296,7 @@ def edit_prompt(prompts):
         p["title"] = new_title
     if new_content:
         p["content"] = new_content
+    p["category"] = choose_category(p["category"])
     print("수정되었습니다.")
 
 
