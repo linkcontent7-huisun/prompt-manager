@@ -102,11 +102,23 @@ def show_menu():
     print("(입력 가능한 번호: 0 ~ 13)")
 
 
-# 아래 기능들은 이후 커밋에서 순차적으로 구현한다. (지금은 자리표시자)
+def ask(label):
+    """input()을 감싸, 입력이 끝나면(EOF) 오류 없이 프로그램을 마친다.
+
+    파일이나 파이프로 입력을 넣어 실행할 때 입력이 먼저 소진되면
+    input()은 EOFError를 내며 프로그램이 비정상 종료된다. 이를 막는다.
+    """
+    try:
+        return input(label)
+    except EOFError:
+        print("\n입력이 끝나 프로그램을 종료합니다.")
+        sys.exit(0)
+
+
 def input_nonempty(label):
     """비어 있지 않은 값을 받을 때까지 반복 입력받는다."""
     while True:
-        value = input(label).strip()
+        value = ask(label).strip()
         if value:
             return value
         print("※ 값을 입력해주세요.")
@@ -121,7 +133,7 @@ def add_prompt(prompts):
     print("\n카테고리 선택:")
     for i, cat in enumerate(CATEGORIES, 1):
         print(f"{i}) {cat}")
-    choice = input("선택(번호 또는 직접 입력): ").strip()
+    choice = ask("선택(번호 또는 직접 입력): ").strip()
     if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
         category = CATEGORIES[int(choice) - 1]
     elif choice:
@@ -156,7 +168,7 @@ def show_by_category(prompts):
     print("\n=== 카테고리별 조회 ===")
     for i, cat in enumerate(CATEGORIES, 1):
         print(f"{i}) {cat}")
-    choice = input("선택: ").strip()
+    choice = ask("선택: ").strip()
     if not (choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES)):
         print("※ 올바른 번호를 입력해주세요.")
         return
@@ -175,7 +187,7 @@ def show_by_category(prompts):
 def search_prompt(prompts):
     """키워드로 제목 또는 내용에 포함된 프롬프트를 검색한다."""
     print("\n=== 프롬프트 검색 ===")
-    keyword = input("검색어: ").strip()
+    keyword = ask("검색어: ").strip()
     if not keyword:
         print("※ 검색어를 입력해주세요.")
         return
@@ -198,7 +210,7 @@ def show_detail(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = input("번호 입력: ").strip()
+    choice = ask("번호 입력: ").strip()
     if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
         print("※ 올바른 번호를 입력해주세요.")
         return
@@ -222,7 +234,7 @@ def manage_favorite(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = input("프롬프트 번호 입력: ").strip()
+    choice = ask("프롬프트 번호 입력: ").strip()
     if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
         print("※ 올바른 번호를 입력해주세요.")
         return
@@ -253,14 +265,14 @@ def edit_prompt(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = input("수정할 번호 입력: ").strip()
+    choice = ask("수정할 번호 입력: ").strip()
     if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
         print("※ 올바른 번호를 입력해주세요.")
         return
     p = prompts[int(choice) - 1]
     print("(그대로 두려면 빈 값으로 Enter)")
-    new_title = input(f"새 제목 [{p['title']}]: ").strip()
-    new_content = input("새 내용: ").strip()
+    new_title = ask(f"새 제목 [{p['title']}]: ").strip()
+    new_content = ask("새 내용: ").strip()
     if new_title:
         p["title"] = new_title
     if new_content:
@@ -274,7 +286,7 @@ def delete_prompt(prompts):
     if not prompts:
         print("등록된 프롬프트가 없습니다.")
         return
-    choice = input("삭제할 번호 입력: ").strip()
+    choice = ask("삭제할 번호 입력: ").strip()
     if not (choice.isdigit() and 1 <= int(choice) <= len(prompts)):
         print("※ 올바른 번호를 입력해주세요.")
         return
@@ -300,8 +312,12 @@ DATA_FILE = "prompts.json"
 def save_to_json(prompts):
     """현재 프롬프트 전체를 JSON 파일로 저장한다. (보너스)"""
     print("\n=== JSON 파일로 저장 ===")
-    with open(DATA_FILE, "w", encoding="utf-8") as f:
-        json.dump(prompts, f, ensure_ascii=False, indent=2)
+    try:
+        with open(DATA_FILE, "w", encoding="utf-8") as f:
+            json.dump(prompts, f, ensure_ascii=False, indent=2)
+    except OSError as e:
+        print(f"※ 저장에 실패했습니다: {e}")
+        return
     print(f"'{DATA_FILE}'에 {len(prompts)}개를 저장했습니다.")
 
 
@@ -311,8 +327,19 @@ def load_from_json(prompts):
     if not os.path.exists(DATA_FILE):
         print(f"'{DATA_FILE}' 파일이 없습니다. 먼저 저장해주세요.")
         return
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
-        loaded = json.load(f)
+    # 파일이 깨졌거나 형식이 다르면 프로그램을 멈추지 않고
+    # 안내만 출력한 뒤 현재 메모리 데이터를 그대로 유지한다.
+    try:
+        with open(DATA_FILE, "r", encoding="utf-8") as f:
+            loaded = json.load(f)
+    except (json.JSONDecodeError, UnicodeDecodeError, OSError) as e:
+        print(f"※ '{DATA_FILE}'을 읽을 수 없습니다: {e}")
+        print("  현재 프롬프트 목록을 그대로 유지합니다.")
+        return
+    if not isinstance(loaded, list) or not all(isinstance(p, dict) for p in loaded):
+        print(f"※ '{DATA_FILE}'의 형식이 올바르지 않습니다. (프롬프트 목록이 아님)")
+        print("  현재 프롬프트 목록을 그대로 유지합니다.")
+        return
     for p in loaded:
         p.setdefault("views", 0)  # 예전 저장본 호환
     prompts.clear()
@@ -326,19 +353,28 @@ def export_markdown(prompts):
     if not prompts:
         print("내보낼 프롬프트가 없습니다.")
         return
-    os.makedirs("export", exist_ok=True)
     path = os.path.join("export", "prompts.md")
-    used_cats = CATEGORIES + [c for c in {p["category"] for p in prompts} if c not in CATEGORIES]
-    with open(path, "w", encoding="utf-8") as f:
-        f.write("# 나만의 프롬프트 모음\n\n")
-        for cat in used_cats:
-            items = [p for p in prompts if p["category"] == cat]
-            if not items:
-                continue
-            f.write(f"## {cat}\n\n")
-            for p in items:
-                star = " ⭐" if p["favorite"] else ""
-                f.write(f"### {p['title']}{star}\n\n{p['content']}\n\n")
+    # CATEGORIES 순서를 유지하되, 불러온 파일에 목록에 없는 카테고리가 섞여 있으면
+    # 등장 순서대로 뒤에 덧붙여 출력에서 빠지지 않게 한다.
+    used_cats = list(CATEGORIES)
+    for p in prompts:
+        if p["category"] not in used_cats:
+            used_cats.append(p["category"])
+    try:
+        os.makedirs("export", exist_ok=True)
+        with open(path, "w", encoding="utf-8") as f:
+            f.write("# 나만의 프롬프트 모음\n\n")
+            for cat in used_cats:
+                items = [p for p in prompts if p["category"] == cat]
+                if not items:
+                    continue
+                f.write(f"## {cat}\n\n")
+                for p in items:
+                    star = " ⭐" if p["favorite"] else ""
+                    f.write(f"### {p['title']}{star}\n\n{p['content']}\n\n")
+    except OSError as e:
+        print(f"※ 내보내기에 실패했습니다: {e}")
+        return
     print(f"'{path}'로 내보냈습니다.")
 
 
@@ -348,7 +384,7 @@ def main():
     prompts = [dict(p) for p in DEFAULT_PROMPTS]
     while True:
         show_menu()
-        choice = input("선택: ").strip()
+        choice = ask("선택: ").strip()
         if choice == "0":
             print("프로그램을 종료합니다. 안녕히 가세요!")
             break
