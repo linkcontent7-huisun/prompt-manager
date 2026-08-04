@@ -156,10 +156,31 @@ def choose_category(current=None):
         print(f"※ 1 ~ {len(CATEGORIES)} 사이의 번호를 입력해주세요.")
 
 
+def find_by_title(prompts, title):
+    """제목이 같은(대소문자·앞뒤 공백 무시) 프롬프트를 모두 찾아 반환한다."""
+    key = title.strip().lower()
+    return [p for p in prompts if p["title"].strip().lower() == key]
+
+
 def add_prompt(prompts):
-    """새 프롬프트를 등록한다. (제목/내용/카테고리 입력, 즐겨찾기 기본 False)"""
+    """새 프롬프트를 등록한다. (제목/내용/카테고리 입력, 즐겨찾기 기본 False)
+
+    제목 중복은 허용하되, 실수로 같은 프롬프트를 두 번 넣는 것을 막기 위해
+    같은 제목이 이미 있으면 등록 전에 한 번 확인한다.
+    """
     print("\n=== 프롬프트 추가 ===")
     title = input_nonempty("제목: ")
+
+    duplicates = find_by_title(prompts, title)
+    if duplicates:
+        print(f"\n※ 같은 제목의 프롬프트가 이미 {len(duplicates)}개 있습니다:")
+        for p in duplicates:
+            print(f"   - [{p['category']}] {p['title']}")
+        answer = ask("그래도 새 프롬프트로 추가할까요? (y/n): ").strip().lower()
+        if answer != "y":
+            print("추가를 취소했습니다.")
+            return
+
     content = input_nonempty("내용: ")
 
     category = choose_category()
