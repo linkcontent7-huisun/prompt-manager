@@ -324,6 +324,7 @@ if key in p["title"].lower() or key in p["content"].lower():
 | `feat` | 새 기능 추가 | `feat: 프롬프트 검색 기능 구현` |
 | `fix` | 버그 수정 | `fix: Windows 콘솔 UTF-8 출력 설정 (이모지 인코딩 오류 해결)` |
 | `docs` | 문서 작성·수정 | `docs: README 작성 (프로그램 설명·실행법·기능·카테고리·코드구조)` |
+| `refactor` | 동작은 그대로 두고 구조 개선 | `refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화` |
 | `chore` | 설정·잡무 | `chore: 프로젝트 초기 설정 (README, .gitignore)` |
 | `merge` | 브랜치 병합 | `merge: feature/prompt-list (프롬프트 목록 기능) 병합` |
 
@@ -335,7 +336,7 @@ if key in p["title"].lower() or key in p["content"].lower():
 - ❌ 여러 기능을 한꺼번에 몰아서 커밋하지 않음
 - ❌ 실행되지 않는 중간 상태로 커밋하지 않음
 
-이 기준에 따라 총 **19개의 커밋**을 남겼습니다.
+이 기준에 따라 총 **26개 이상의 커밋**을 남겼습니다. (요구 기준: 10개 이상)
 
 ### 브랜치 전략
 
@@ -358,6 +359,13 @@ git merge feature/prompt-list         # 병합
 ### 커밋 이력
 
 ```
+* 91d82a7 docs: 동명 항목·충돌 처리 규칙을 README에 명시
+* 8d40de5 feat: 제목이 중복되는 프롬프트 등록 시 확인 절차 추가
+* c031fe6 feat: 카테고리 선택을 목록 안으로 제한하고 수정 시에도 변경 가능하게 함
+* 2391906 refactor: 번호 입력 검증을 input_number() 헬퍼로 중앙화
+* 2774b08 fix: 파일 오류·입력 종료 시 프로그램이 비정상 종료되던 문제 해결
+* 2985f28 docs: README 상단의 중복 저장소 링크 제거
+* 5317a62 docs: 커밋 이력 및 커밋 개수를 최신 상태로 갱신
 * bb55283 docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
 * 5f5fd7e fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
 * d358a2e docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
@@ -380,6 +388,9 @@ git merge feature/prompt-list         # 병합
 * fbdf30e feat: 기본 프롬프트 데이터 및 카테고리 정의
 * 2546d75 chore: 프로젝트 초기 설정 (README, .gitignore)
 ```
+
+> 위 목록은 이 문서를 작성한 시점의 스냅샷입니다. 이 커밋 자체와 이후 커밋은 포함되지 않으므로,
+> 최신 상태는 저장소에서 `git log --oneline --graph`로 확인하세요.
 
 ---
 
@@ -404,7 +415,7 @@ git merge feature/prompt-list         # 병합
 |---|---|---|
 | `init` | 로컬 저장소 생성 | 프로젝트 시작 |
 | `add` | 변경 사항을 스테이징 | 매 커밋 전 |
-| `commit` | 변경 이력 기록 | 기능 완성 시마다 (14회) |
+| `commit` | 변경 이력 기록 | 기능 완성 시마다 (26회 이상) |
 | `push` | 로컬 커밋을 GitHub로 업로드 | 기능 병합 후 |
 | `pull` | 원격 변경 사항 가져오기 | 작업 시작 전 동기화 |
 | `checkout` | 브랜치 생성·전환 | `feature/prompt-list` 작업 |
