@@ -8,9 +8,10 @@ import sys
 import json
 import os
 
-# Windows 콘솔(cp949)에서도 한글/이모지 출력이 깨지거나 오류나지 않도록 UTF-8로 설정
+# Windows 콘솔(cp949)에서도 한글/이모지가 깨지지 않도록 입출력을 UTF-8로 설정
 try:
     sys.stdout.reconfigure(encoding="utf-8")
+    sys.stdin.reconfigure(encoding="utf-8")
 except Exception:
     pass
 
