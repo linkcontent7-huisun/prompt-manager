@@ -217,6 +217,8 @@ $ git branch -a
 
 ```console
 $ git log --oneline --graph
+* bb55283 docs: 개발 환경 설정 및 프로그램 실행 결과를 마크다운 문서로 추가
+* 5f5fd7e fix: 파이프 입력 시 한글이 깨지던 stdin 인코딩 문제 해결
 * d358a2e docs: README 보강 - 설계 근거·데이터 스키마·Git 규칙 문서화
 * ba4be2f chore: 개발환경·프로그램 실행·git log 그래프 스크린샷 추가
 * 73a28ef feat: 메뉴에 입력 가능한 번호 범위(0~13) 안내 추가
@@ -238,7 +240,8 @@ $ git log --oneline --graph
 * 2546d75 chore: 프로젝트 초기 설정 (README, .gitignore)
 ```
 
-기능 단위로 나눈 커밋이 **17개**이며, `a12e93a`에서 브랜치 병합 이력을 확인할 수 있습니다.
+기능 단위로 나눈 커밋이 **19개**이며, `a12e93a`에서 브랜치 병합 이력을 확인할 수 있습니다.
+(위 출력은 문서 작성 시점의 스냅샷이며, 최신 상태는 저장소에서 `git log --oneline --graph`로 확인할 수 있습니다.)
 
 ---
 
