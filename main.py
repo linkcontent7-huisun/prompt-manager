@@ -133,15 +133,28 @@ def input_nonempty(label):
         print("※ 값을 입력해주세요.")
 
 
+def to_index(text):
+    """번호 문자열을 정수로 바꾼다. 숫자가 아니면 None을 돌려준다.
+
+    isdigit()만으로는 부족하다. '²'처럼 isdigit()은 True인데 int()가
+    ValueError를 내는 문자가 있어, 그대로 두면 번호 입력 한 번에
+    프로그램이 통째로 죽는다.
+    """
+    try:
+        return int(text)
+    except ValueError:
+        return None
+
+
 def input_number(label, max_value):
     """1 ~ max_value 범위의 번호를 입력받는다.
 
     범위를 벗어나거나 숫자가 아니면 안내를 출력하고 None을 반환한다.
-    각 기능에 흩어져 있던 isdigit() + 범위 검사를 한곳으로 모은 헬퍼다.
+    각 기능에 흩어져 있던 번호 검사를 한곳으로 모은 헬퍼다.
     """
-    choice = ask(label).strip()
-    if choice.isdigit() and 1 <= int(choice) <= max_value:
-        return int(choice)
+    number = to_index(ask(label).strip())
+    if number is not None and 1 <= number <= max_value:
+        return number
     print("※ 올바른 번호를 입력해주세요.")
     return None
 
@@ -160,8 +173,9 @@ def choose_category(current=None):
         choice = ask(label).strip()
         if not choice and current:
             return current
-        if choice.isdigit() and 1 <= int(choice) <= len(CATEGORIES):
-            return CATEGORIES[int(choice) - 1]
+        number = to_index(choice)
+        if number is not None and 1 <= number <= len(CATEGORIES):
+            return CATEGORIES[number - 1]
         print(f"※ 1 ~ {len(CATEGORIES)} 사이의 번호를 입력해주세요.")
 
 
@@ -371,7 +385,9 @@ def normalize_loaded(item):
     category = item.get("category")
     views = item.get("views")
     return {
-        "title": title,
+        # 앞뒤 공백을 남기면 목록에서 줄이 어긋나 보이고, 제목 비교(find_by_title)가
+        # 이미 strip 기준이라 저장값과 비교값이 달라진다.
+        "title": title.strip(),
         "content": content,
         # 목록에 없는 카테고리는 카테고리별 조회에서 영영 안 잡히므로 '기타'로 옮긴다
         "category": category if category in CATEGORIES else FALLBACK_CATEGORY,
